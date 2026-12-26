@@ -1,0 +1,33 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependencies and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+*.tsbuildinfo
+# Local runtime files
+*.log
+*.pid
+.tmp/
+.DS_Store
+Thumbs.db
+*.lnk
+$null
+
+config/ds_api.json
+config/image_api.json
+assests/
+history/
+snapshots/
+input/
+output/

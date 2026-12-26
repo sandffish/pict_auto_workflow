@@ -1,0 +1,65 @@
+{
+  "endpoint": "https://api.apiyi.com/v1/images/edits",
+  "api_key": "",
+  "model": "gpt-image-2-all",
+  "protocol": "multipart/form-data",
+  "params": {
+    "model": {
+      "type": "text",
+      "required": true,
+      "value": "gpt-image-2-all",
+      "description": "固定填 gpt-image-2-all"
+    },
+    "prompt": {
+      "type": "text",
+      "required": true,
+      "value": null,
+      "description": "改图/融合的自然语言描述（英文 prompt）"
+    },
+    "image": {
+      "type": "file",
+      "required": true,
+      "multiple": true,
+      "max": 3,
+      "description": "参考图文件，可重复多次（数组字段）。多图融合时按 prompt 描述的角色分配"
+    },
+    "size": {
+      "type": "text",
+      "required": false,
+      "description": "本字段不生效，传入会被静默忽略。输出尺寸跟随 prompt 里点名要修改的那张图的比例。要严格锁尺寸请用 gpt-image-2-vip"
+    },
+    "response_format": {
+      "type": "text",
+      "required": false,
+      "default": "b64_json",
+      "options": [
+        "b64_json",
+        "url"
+      ],
+      "description": "b64_json（默认，含 data:image/png;base64, 前缀）或 url（返回临时下载链接）"
+    }
+  },
+  "response": {
+    "format": "json",
+    "fields": {
+      "data": "Array<{ url?: string; b64_json?: string }>",
+      "created": "integer (Unix timestamp)",
+      "usage": "{ input_tokens, output_tokens, total_tokens }"
+    },
+    "note": "data[0] 中只会出现 url 或 b64_json 之一，不会两者都返回"
+  },
+  "max_reference_images": 3,
+  "timeout_seconds": 300,
+  "multi_turn": {
+    "enabled": true,
+    "description": "把上一次输出图片作为下一次 image 输入，配合新的编辑指令，可逐步精调画面效果"
+  },
+  "retry": {
+    "max_attempts": 3,
+    "delay_seconds": 5
+  },
+  "preview": {
+    "enabled": true,
+    "description": "迭代模式下先以低质量预览确认，再生成最终版。可通过 response_format=url 快速预览，最终版用 b64_json 保存"
+  }
+}
